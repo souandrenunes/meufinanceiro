@@ -738,6 +738,84 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   #tab-relatorio .btn-rel-filtro { font-size: 9px; }
 }
 
+
+/* ===== Período, orçamento modular, grupos, janela flutuante e balanço ===== */
+.period-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 14px; border-bottom: 1px solid var(--line); background: #fff; flex-shrink: 0; }
+.period-bar .cs-selectors select { min-height: 38px; }
+
+.aloc-box { position: sticky; top: 0; z-index: 4; margin: 0 0 .75rem; padding: .6rem 1rem .7rem; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
+.aloc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.aloc-pct { font-size: 28px; font-weight: 750; letter-spacing: -.03em; }
+.aloc-msg { font-size: 12px; font-weight: 650; text-align: right; }
+.aloc-box.ok .aloc-pct, .aloc-box.ok .aloc-msg { color: #0f7f5b; }
+.aloc-box.falta .aloc-pct, .aloc-box.falta .aloc-msg { color: #a16207; }
+.aloc-box.passou .aloc-pct, .aloc-box.passou .aloc-msg { color: #b42318; }
+.stack-bar { display: flex; height: 8px; margin-top: 6px; border-radius: 5px; overflow: hidden; background: #e2e8f0; }
+.stack-bar span { height: 100%; }
+.aloc-hint { margin-top: 5px; font-size: 11px; color: #64748b; }
+
+.orc-actions { display: flex; gap: 8px; margin-bottom: 10px; }
+.btn-sec { flex: 1; min-height: 42px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #334155; font-size: 13px; font-weight: 650; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-sec.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.pct-row { display: flex; align-items: center; gap: 8px; padding: 2px 14px 10px; }
+.pct-row input[type=range] { flex: 1; min-width: 0; height: 24px; }
+.pct-num { width: 62px; padding: 5px 6px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; text-align: right; }
+.ed-box { padding: 10px 12px; border-top: 1px solid var(--line); }
+.ed-line { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+.ed-line input[type=text], .ed-line select { flex: 1; min-width: 0; min-height: 40px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; font-size: 16px; color: #1e293b; }
+.ed-line input[type=color] { width: 40px; height: 40px; padding: 2px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; flex-shrink: 0; }
+.ed-line label { font-size: 11px; color: #64748b; }
+.ico-btn { width: 38px; height: 38px; flex-shrink: 0; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; color: #475569; cursor: pointer; }
+.ico-btn.danger { color: #b42318; }
+
+.grupo { margin-bottom: 10px; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
+.grupo-head { width: 100%; display: flex; align-items: center; gap: 8px; padding: 11px 12px; border: 0; background: #f8fafc; cursor: pointer; text-align: left; color: #1e293b; }
+.grupo-head .gh-nome { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; }
+.grupo-head .gh-qtd { font-size: 11px; color: #64748b; }
+.grupo-head .gh-total { font-size: 13px; font-weight: 700; white-space: nowrap; }
+.grupo-body { padding: 6px 6px 0; }
+.grupo.fechado .grupo-body { display: none; }
+.grupo.fechado .gh-seta { transform: rotate(-90deg); }
+
+.ctrl-geral { grid-column: 1 / -1; }
+.ctrl-caixa-titulo { display: flex; justify-content: space-between; gap: 8px; margin: 14px 0 8px; font-size: 12px; font-weight: 750; color: #334155; }
+.ctrl-caixa-titulo:first-child { margin-top: 0; }
+.termo-item { cursor: pointer; border-left: 4px solid var(--cat, #cbd5e1); }
+.termo-item.estourou { background: #fff7f7; border-color: #f3c9c8; border-left-color: #e24b4a; }
+.termo-item:hover, .termo-item:focus-visible { box-shadow: 0 6px 16px rgba(15,23,42,.08); }
+
+.flutuante { position: fixed; z-index: 60; display: none; flex-direction: column; width: 340px; max-height: 360px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; box-shadow: 0 18px 44px rgba(15,23,42,.2); overflow: hidden; }
+.flutuante.aberta { display: flex; }
+.flutuante.sheet { left: 0; right: 0; bottom: 0; top: auto; width: auto; max-width: 500px; margin: 0 auto; max-height: 70dvh; border-radius: 18px 18px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+.fl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #eef2f0; font-size: 13px; font-weight: 700; color: #1e293b; }
+.fl-body { overflow-y: auto; overscroll-behavior: contain; min-height: 0; padding: 8px; }
+.fl-body::-webkit-scrollbar { width: 8px; }
+.fl-body::-webkit-scrollbar-track { background: #f1f5f9; }
+.fl-body::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+.fl-fundo { position: fixed; inset: 0; z-index: 55; display: none; background: rgba(15,23,42,.35); }
+.fl-fundo.aberta { display: block; }
+
+.bal-card { margin: 0 1rem .8rem; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.bal-head { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; font-size: 13px; font-weight: 700; color: #1e293b; }
+.bal-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid #eef2f0; font-size: 12px; color: #475569; }
+.bal-item .bi-info { flex: 1; min-width: 0; }
+.bal-item .bi-info small { display: block; color: #64748b; }
+.bal-item strong { color: #1e293b; white-space: nowrap; }
+.bal-foot { padding: 8px 12px; border-top: 1px solid #eef2f0; font-size: 11px; color: #64748b; }
+.bal-add { width: 100%; padding: 9px; border: 0; border-top: 1px dashed #cbd5e1; background: #fff; color: var(--brand-strong); font-size: 12px; font-weight: 700; cursor: pointer; }
+.bal-form { display: grid; gap: 6px; padding: 10px 12px; border-top: 1px solid #eef2f0; background: #f8fafc; }
+.bal-form label { font-size: 11px; color: #64748b; }
+.bal-form input { width: 100%; min-height: 40px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
+.bal-aviso { margin: 0 1rem .8rem; font-size: 11px; color: #64748b; }
+.bal-aviso.atrasado { color: #a16207; font-weight: 650; }
+.tabela-wrap { margin: 0 1rem .9rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
+.tabela th, .tabela td { padding: 7px 8px; text-align: right; white-space: nowrap; border-top: 1px solid #eef2f0; }
+.tabela th { border-top: 0; background: #f8fafc; color: #475569; }
+.tabela th:first-child, .tabela td:first-child { text-align: left; }
+.tabela tfoot td { font-weight: 750; background: #f4f8f6; }
+#tab-relatorio .patr-visual-chart { height: 150px; }
+
 </style>
 
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -765,48 +843,6 @@ button:focus-visible, input:focus-visible, select:focus-visible {
         <input type="password" id="inp-senha" placeholder="••••••••" autocomplete="current-password" enterkeyhint="go">
       </div>
       <button class="btn-auth" id="btn-do-login">Entrar</button>
-      <div class="auth-divider"></div>
-      <div class="auth-footer-text">Não possui conta?</div>
-      <button class="btn-toggle-auth" id="btn-go-to-register">Criar conta</button>
-    </div>
-  </div>
-
-  <div class="screen auth-screen" id="screen-register">
-    <div class="auth-logo">
-      <div class="auth-logo-mark"><i class="ti ti-report-money" aria-hidden="true"></i></div>
-      <div class="auth-title">Criar conta</div>
-      <div class="auth-sub">Crie seu acesso seguro em poucos passos</div>
-    </div>
-    <div class="auth-card">
-      <div class="auth-err" id="register-error-msg">Erro ao criar conta!</div>
-      <div class="field-group">
-        <label for="reg-cpf">CPF (apenas números)</label>
-        <input type="text" id="reg-cpf" placeholder="000.000.000-00" inputmode="numeric" autocomplete="off" maxlength="14" enterkeyhint="next">
-      </div>
-      <div class="field-group">
-        <label for="reg-nome">Nome</label>
-        <input type="text" id="reg-nome" placeholder="Seu nome completo" autocomplete="name" enterkeyhint="next">
-      </div>
-      <div class="field-group">
-        <label for="reg-email">Email</label>
-        <input type="email" id="reg-email" placeholder="seu@email.com" autocomplete="email" autocapitalize="none" enterkeyhint="next">
-      </div>
-      <div class="field-group">
-        <label for="reg-senha">Senha</label>
-        <input type="password" id="reg-senha" placeholder="••••••••" autocomplete="new-password" enterkeyhint="next">
-      </div>
-      <div class="field-group">
-        <label for="reg-confirmar-senha">Confirmar senha</label>
-        <input type="password" id="reg-confirmar-senha" placeholder="••••••••" autocomplete="new-password" enterkeyhint="done">
-      </div>
-      <div class="checkbox-group">
-        <input type="checkbox" id="reg-capsula">
-        <label for="reg-capsula">Confirmo que estou criando meu acesso</label>
-      </div>
-      <button class="btn-auth" id="btn-do-register">Criar conta</button>
-      <div class="auth-divider"></div>
-      <div class="auth-footer-text">Já possui uma conta?</div>
-      <button class="btn-toggle-auth" id="btn-go-to-login">Voltar ao Login</button>
     </div>
   </div>
 
@@ -820,16 +856,8 @@ button:focus-visible, input:focus-visible, select:focus-visible {
       <button class="btn-logout" id="btn-trigger-logout"><i class="ti ti-logout"></i></button>
     </div>
 
-    <div class="content" id="main-content">
-      
-      <div id="tab-captacao" class="tab-content" style="display:block">
-        <div class="section-head">
-          <h2>Captação de receitas</h2>
-          <p>Cadastre todas as fontes de renda do mês</p>
-        </div>
-
-        <div class="captacao-selectors-block">
-          <span class="cs-label">Período de Trabalho:</span>
+    <div class="period-bar">
+      <span class="cs-label">Período de trabalho</span>
           <div class="cs-selectors">
             <select id="ano-select">
               <option value="2024">2024</option>
@@ -853,6 +881,14 @@ button:focus-visible, input:focus-visible, select:focus-visible {
               <option value="Dezembro">Dezembro</option>
             </select>
           </div>
+    </div>
+
+    <div class="content" id="main-content">
+      
+      <div id="tab-captacao" class="tab-content" style="display:block">
+        <div class="section-head">
+          <h2>Captação de receitas</h2>
+          <p>Cadastre todas as fontes de renda do mês</p>
         </div>
 
         <div class="receita-total-card">
@@ -886,7 +922,12 @@ button:focus-visible, input:focus-visible, select:focus-visible {
       <div id="tab-orcamento" class="tab-content" style="display:none">
         <div class="section-head">
           <h2>Motor de orçamento</h2>
-          <p>Percentuais padrão em todos os meses, com ajustes quando você quiser</p>
+          <p>Distribua 100% da receita entre as caixas</p>
+        </div>
+        <div class="aloc-box" id="aloc-box" aria-live="polite">
+          <div class="aloc-top"><span class="aloc-pct" id="aloc-pct">0%</span><span class="aloc-msg" id="aloc-msg"></span></div>
+          <div class="stack-bar" id="aloc-bar"></div>
+          <div class="aloc-hint" id="aloc-hint"></div>
         </div>
         <div class="orcamento-list" id="orcamento-list"></div>
       </div>
@@ -902,21 +943,6 @@ button:focus-visible, input:focus-visible, select:focus-visible {
             <input type="date" id="desp-data">
             <select id="desp-cat">
               <option value="">Selecione a Categoria</option>
-              <option>Reserva de Emergência</option>
-              <option>Renda Fixa</option>
-              <option>Ações</option>
-              <option>Patrimônio</option>
-              <option>Projetos</option>
-              <option>Moradia</option>
-              <option>Contas fixas</option>
-              <option>Alimentação Básica</option>
-              <option>Transporte Essencial</option>
-              <option>Saúde</option>
-              <option>Educação</option>
-              <option>Financiamento do Carro</option>
-              <option>Lazer</option>
-              <option>Compras</option>
-              <option>Despesas Extra</option>
             </select>
           </div>
           <div class="form-row">
@@ -949,6 +975,10 @@ button:focus-visible, input:focus-visible, select:focus-visible {
             <div class="cm-label" id="lbl-total-realizado">Realizado Total</div>
             <div class="cm-val" id="ctrl-gasto">R$ 0,00</div>
           </div>
+          <div class="ctrl-metric ctrl-geral">
+            <div class="cm-label" id="ctrl-uso">0% do orçado</div>
+            <div class="termo-bar-bg" style="height:9px;margin:0"><div class="termo-bar-fill" id="ctrl-barra" style="width:0"></div></div>
+          </div>
         </div>
         <div class="termometro-list" id="termometro-list"></div>
       </div>
@@ -960,13 +990,25 @@ button:focus-visible, input:focus-visible, select:focus-visible {
         </div>
         
         <div class="patr-hero">
-          <div class="ph-label">Patrimônio Líquido Acumulado</div>
+          <div class="ph-label" id="patr-rotulo">Patrimônio líquido</div>
           <div class="ph-val" id="patr-liq">R$ 0,00</div>
           <div class="ph-row">
-            <span>Base Histórica: <strong id="patr-base" style="cursor:pointer; text-decoration: underline dashed #64748b;" title="Clique para editar valor base">R$ 0,00</strong></span>
-            <span>Aportes no Mês: <strong id="patr-aportes" style="color:#1baf7a">R$ 0,00</strong></span>
+            <span>Ativos <strong id="patr-ativos">R$ 0,00</strong></span>
+            <span>Dívidas <strong id="patr-passivos">R$ 0,00</strong></span>
+            <span>Base histórica <strong id="patr-base" style="cursor:pointer; text-decoration: underline dashed;" title="Clique para editar valor base">R$ 0,00</strong></span>
+            <span>Aportes no mês <strong id="patr-aportes">R$ 0,00</strong></span>
           </div>
         </div>
+
+        <div class="chart-section-title"><i class="ti ti-building-bank"></i> Ativos por caixa</div>
+        <div class="bal-aviso" id="bal-aviso"></div>
+        <div id="bal-ativos"></div>
+
+        <div class="chart-section-title"><i class="ti ti-credit-card"></i> Dívidas (passivos)</div>
+        <div id="bal-passivos"></div>
+
+        <div class="chart-section-title"><i class="ti ti-table"></i> <span id="fechamento-titulo">Fechamento do ano</span></div>
+        <div class="tabela-wrap" id="fechamento"></div>
 
         <div class="relatorio-filter-bar">
           <button class="btn-rel-filtro active" data-filtro="atual">Ano Atual</button>
@@ -975,16 +1017,11 @@ button:focus-visible, input:focus-visible, select:focus-visible {
           <button class="btn-rel-filtro" data-filtro="total">Total Geral</button>
         </div>
 
-        <div class="chart-section-title"><i class="ti ti-chart-line"></i> Evolução Patrimônio (Mês a Mês)</div>
+        <div class="chart-section-title"><i class="ti ti-chart-line"></i> Evolução dos aportes (mês a mês)</div>
         <div class="patr-visual-chart" id="chart-container-investimentos"></div>
 
-        <div class="chart-section-title"><i class="ti ti-receipt"></i> Histórico de Despesas / Gastos</div>
+        <div class="chart-section-title"><i class="ti ti-receipt"></i> Histórico de despesas</div>
         <div class="patr-visual-chart" id="chart-container-gastos"></div>
-
-        <div class="proj-list" style="margin-top: 12px;">
-          <h3>Progresso das Metas Globais (5 Caixas)</h3>
-          <div id="list-projetos"></div>
-        </div>
       </div>
 
     </div>
@@ -997,6 +1034,12 @@ button:focus-visible, input:focus-visible, select:focus-visible {
       <button class="nav-item" data-tab="relatorio"><i class="ti ti-chart-bar"></i><span>Relatório</span></button>
     </nav>
   </div>
+</div>
+
+<div class="fl-fundo" id="fl-fundo"></div>
+<div class="flutuante" id="flutuante" role="dialog" aria-labelledby="fl-titulo">
+  <div class="fl-head"><span id="fl-titulo"></span><button class="ico-btn" id="fl-fechar" aria-label="Fechar"><i class="ti ti-x"></i></button></div>
+  <div class="fl-body" id="fl-body"></div>
 </div>
 
 <div class="toast-wrap" id="toast-wrap" aria-live="polite" aria-atomic="true">
@@ -1030,27 +1073,46 @@ const FINANCE_DB_ROOT = 'financeiro_zerado_v1';
 const financeRef = (path = '') => database.ref(path ? `${FINANCE_DB_ROOT}/${path}` : FINANCE_DB_ROOT);
 
 /*
-  Percentuais padrão de orçamento.
-  Eles aparecem automaticamente em qualquer mês novo. Ao mover um controle,
-  somente a categoria e o mês selecionados recebem uma personalização.
+  ===== Estrutura do orçamento (caixas e categorias) =====
+  A estrutura abaixo é a ORIGINAL e vale para todo mês que não tenha uma versão salva.
+  Versões novas ficam em:
+    estruturas/AAAA-MM     -> vale daquele mês em diante
+    estruturasMes/AAAA-MM  -> vale só naquele mês (usada ao editar meses passados)
+  O "id" das categorias originais é o próprio nome antigo, então os lançamentos já
+  salvos continuam ligados a elas.
 */
-const DEFAULT_BUDGET_PERCENTAGES = Object.freeze({
-  'Reserva de Emergência': 9,
-  'Renda Fixa': 5,
-  'Ações': 3,
-  'Patrimônio': 5,
-  'Projetos': 5,
-  'Moradia': 20,
-  'Contas fixas': 5,
-  'Alimentação Básica': 11,
-  'Transporte Essencial': 4,
-  'Saúde': 2,
-  'Educação': 3,
-  'Financiamento do Carro': 8,
-  'Lazer': 10,
-  'Compras': 10,
-  'Despesas Extra': 0
-});
+const catPadrao = (id, cor, pct, tipo = 'gasto', verde = false) => ({ id, nome: id, cor, pct, tipo, verde });
+
+const ESTRUTURA_ORIGINAL = {
+  caixas: [
+    { id: 'cx1', nome: 'Caixa 1 — Proteção', cor: '#0f6e56', meta: 50000, cats: [
+      catPadrao('Reserva de Emergência', '#0f6e56', 9, 'investimento')
+    ] },
+    { id: 'cx2', nome: 'Caixa 2 — Acumulação', cor: '#2a78d6', meta: 0, cats: [
+      catPadrao('Renda Fixa', '#0e5c48', 5, 'investimento'),
+      catPadrao('Ações', '#126e57', 3, 'investimento')
+    ] },
+    { id: 'cx3', nome: 'Caixa 3 — Construção', cor: '#4a3aa7', meta: 60000, cats: [
+      catPadrao('Patrimônio', '#0c447c', 5, 'investimento')
+    ] },
+    { id: 'cx4', nome: 'Caixa 4 — Projetos', cor: '#eda100', meta: 40000, cats: [
+      catPadrao('Projetos', '#533489', 5, 'investimento')
+    ] },
+    { id: 'cx5', nome: 'Caixa 5 — Estilo de vida', cor: '#e34948', meta: 0, cats: [
+      catPadrao('Moradia', '#2a78d6', 20),
+      catPadrao('Contas fixas', '#4a3aa7', 5),
+      catPadrao('Alimentação Básica', '#1baf7a', 11),
+      catPadrao('Transporte Essencial', '#eda100', 4),
+      catPadrao('Saúde', '#e34948', 2),
+      catPadrao('Educação', '#008300', 3, 'gasto', true),
+      catPadrao('Financiamento do Carro', '#a32d2d', 8),
+      catPadrao('Lazer', '#e87ba4', 10),
+      catPadrao('Compras', '#eb6834', 10),
+      catPadrao('Despesas Extra', '#888780', 0)
+    ] }
+  ],
+  arquivadas: []
+};
 
 /* FORMATADORES PERSONALIZADOS PARA FORÇAR SINAL NEGATIVO INTERNO NO R$ */
 const fmt = v => 'R$ ' + parseFloat(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1067,31 +1129,15 @@ const parseBr = s => {
   return parseFloat(clean) || 0;
 };
 
-const catColors = {
-  'Moradia':'#2a78d6','Alimentação Básica':'#1baf7a','Transporte Essencial':'#eda100',
-  'Saúde':'#e34948','Contas fixas':'#4a3aa7','Educação':'#008300',
-  'Lazer':'#e87ba4','Compras':'#eb6834','Financiamento do Carro':'#a32d2d',
-  'Reserva de Emergência':'#0f6e56','Renda Fixa':'#0e5c48','Ações':'#126e57',
-  'Patrimônio':'#0c447c','Projetos':'#533489','Despesas Extra':'#888780'
-};
-
-const investimentoCats = ['Reserva de Emergência', 'Renda Fixa', 'Ações', 'Patrimônio', 'Projetos'];
-
-const caixasConfig = [
-  { nome:'Caixa 1 — Proteção', cor:'#0f6e56', cats:['Reserva de Emergência'], desc:'Reserva de emergência' },
-  { nome:'Caixa 2 — Acumulação', cor:'#2a78d6', cats:['Renda Fixa', 'Ações'], desc:'Crescimento estruturado' },
-  { nome:'Caixa 3 — Construção', cor:'#4a3aa7', cats:['Patrimônio'], desc:'Primeiro imóvel / Estrutura' },
-  { nome:'Caixa 4 — Projetos', cor:'#eda100', cats:['Projetos'], desc:'Viagens e metas de médio prazo' },
-  { nome:'Caixa 5 — Estilo de vida', cor:'#e34948', cats:['Moradia','Contas fixas','Alimentação Básica','Transporte Essencial','Saúde','Educação','Financiamento do Carro','Lazer','Compras','Despesas Extra'], desc:'Consumo diário e estilo' }
-];
-
-const ALLOWED_USERS = { "14347712771": "André", "15560126750": "Gessyca" };
-
 let DB_STATE = {
   currentUser: null,
   anoSel: '2026',
   mesSel: 'Maio',
   dadosAnos: {},
+  estruturas: {},
+  estruturasMes: {},
+  estruturaPronta: false,
+  balanco: {},
   patrimonioBase: 0,
   currentControlTab: 'Gasto',
   filtroRelatorio: 'atual'
@@ -1103,53 +1149,116 @@ const mesesMap = {
 };
 const ordemMeses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
 
+const CHAVE_DATA = 'mf_ultima_data';
+
+const chaveMes = (ano, mes) => `${ano}-${mesesMap[mes]}`;
+const chaveSelecionada = () => chaveMes(DB_STATE.anoSel, DB_STATE.mesSel);
+const hojeIso = () => {
+  const h = new Date();
+  return `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, '0')}-${String(h.getDate()).padStart(2, '0')}`;
+};
+const mesJaPassou = chave => chave < hojeIso().slice(0, 7);
+const novoId = prefixo => `${prefixo}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+const corSegura = cor => /^#[0-9a-f]{6}$/i.test(cor) ? cor : '#64748b';
+const arredondar = n => Math.round((Number(n) || 0) * 100) / 100;
+const somar = lista => lista.reduce((s, x) => s + (parseFloat(x.val) || 0), 0);
+const fmtPct = n => `${arredondar(n).toLocaleString('pt-BR')}%`;
+
 function sincronizarDataFormulario() {
-  const mNum = mesesMap[DB_STATE.mesSel] || '05';
-  document.getElementById('desp-data').value = `${DB_STATE.anoSel}-${mNum}-01`;
+  const chave = chaveSelecionada();
+  let salva = '';
+  try { salva = localStorage.getItem(CHAVE_DATA) || ''; } catch (e) { /* armazenamento bloqueado */ }
+  const hoje = hojeIso();
+  const data = salva.startsWith(chave) ? salva : (hoje.startsWith(chave) ? hoje : `${chave}-01`);
+  document.getElementById('desp-data').value = data;
 }
 
-function criarPeriodoComPadroes(periodo = {}) {
+function lembrarData(data) {
+  try { localStorage.setItem(CHAVE_DATA, data); } catch (e) { /* armazenamento bloqueado */ }
+}
+
+/* O Firebase não guarda listas vazias; aqui elas são recriadas. */
+function normalizarEstrutura(e) {
+  const normalizarCat = c => ({
+    id: c.id, nome: c.nome || c.id, cor: corSegura(c.cor), pct: arredondar(c.pct),
+    tipo: c.tipo === 'investimento' ? 'investimento' : 'gasto', verde: !!c.verde
+  });
   return {
-    receitasFixas: periodo.receitasFixas || {},
-    receitasVariaveis: periodo.receitasVariaveis || {},
-    despesas: periodo.despesas || {},
-    // Personalizações salvas no mês têm prioridade; o restante usa o padrão do código.
-    porcentagens: {
-      ...DEFAULT_BUDGET_PERCENTAGES,
-      ...(periodo.porcentagens || {})
-    }
+    caixas: Object.values(e?.caixas || {}).map(cx => ({
+      id: cx.id, nome: cx.nome || 'Caixa', cor: corSegura(cx.cor), meta: Number(cx.meta) || 0,
+      cats: Object.values(cx.cats || {}).map(normalizarCat)
+    })),
+    arquivadas: Object.values(e?.arquivadas || {}).map(normalizarCat)
   };
 }
 
+function estruturaDoMes(ano, mes) {
+  const chave = chaveMes(ano, mes);
+  if (DB_STATE.estruturasMes[chave]) return normalizarEstrutura(DB_STATE.estruturasMes[chave]);
+  const versao = Object.keys(DB_STATE.estruturas).filter(k => k <= chave).sort().pop();
+  if (versao) return normalizarEstrutura(DB_STATE.estruturas[versao]);
+
+  // Estrutura original, com os percentuais que já tinham sido ajustados naquele mês.
+  const original = normalizarEstrutura(ESTRUTURA_ORIGINAL);
+  const ajustes = DB_STATE.dadosAnos?.[ano]?.[mes]?.porcentagens || {};
+  original.caixas.forEach(cx => cx.cats.forEach(c => {
+    if (Number.isFinite(Number(ajustes[c.id]))) c.pct = Number(ajustes[c.id]);
+  }));
+  return original;
+}
+
+const estruturaAtual = () => estruturaDoMes(DB_STATE.anoSel, DB_STATE.mesSel);
+const todasCats = estr => estr.caixas.flatMap(cx => cx.cats.map(c => ({ ...c, caixa: cx })));
+const totalPct = estr => arredondar(todasCats(estr).reduce((s, c) => s + c.pct, 0));
+
+/* Dados de uma categoria, mesmo que ela já tenha sido removida do orçamento. */
+function infoCat(id, estr) {
+  const ativa = todasCats(estr).find(c => c.id === id);
+  if (ativa) return ativa;
+  const outras = [estr, ESTRUTURA_ORIGINAL, ...Object.values(DB_STATE.estruturas), ...Object.values(DB_STATE.estruturasMes)];
+  for (const bruta of outras) {
+    const e = normalizarEstrutura(bruta);
+    const achada = [...e.arquivadas, ...todasCats(e)].find(c => c.id === id);
+    if (achada) return { ...achada, pct: 0, caixa: null, removida: true };
+  }
+  return { id, nome: id || 'Sem categoria', cor: '#64748b', pct: 0, tipo: 'gasto', verde: false, caixa: null, removida: true };
+}
+
 function getPeriodoAtual() {
-  const ano = DB_STATE.anoSel;
-  const mes = DB_STATE.mesSel;
-  const periodoSalvo = DB_STATE.dadosAnos?.[ano]?.[mes] || {};
-  return criarPeriodoComPadroes(periodoSalvo);
+  const p = DB_STATE.dadosAnos?.[DB_STATE.anoSel]?.[DB_STATE.mesSel] || {};
+  return {
+    receitasFixas: p.receitasFixas || {},
+    receitasVariaveis: p.receitasVariaveis || {},
+    despesas: p.despesas || {}
+  };
 }
 
-function percentualOrcamento(categoria, periodo = getPeriodoAtual()) {
-  const percentual = periodo.porcentagens?.[categoria];
-  return Number.isFinite(Number(percentual))
-    ? Number(percentual)
-    : (DEFAULT_BUDGET_PERCENTAGES[categoria] || 0);
+function receitaDoPeriodo(p) {
+  return somar(Object.values(p?.receitasFixas || {})) + somar(Object.values(p?.receitasVariaveis || {}));
+}
+const receitaTotal = () => receitaDoPeriodo(getPeriodoAtual());
+
+/* Salva a estrutura sem alterar nenhum mês anterior. */
+function salvarEstrutura(estr) {
+  if (!DB_STATE.estruturaPronta) {
+    showToast('Aguarde a sincronização para editar o orçamento.', 'error');
+    return Promise.reject(new Error('estrutura não carregada'));
+  }
+  const chave = chaveSelecionada();
+  const no = mesJaPassou(chave) ? 'estruturasMes' : 'estruturas';
+  return financeRef(`${no}/${chave}`).set(normalizarEstrutura(estr)).catch(erro => {
+    showToast('Não foi possível salvar o orçamento.', 'error');
+    throw erro;
+  });
 }
 
-function receitaTotal() {
-  const d = getPeriodoAtual(); let sub = 0;
-  if (d.receitasFixas) Object.values(d.receitasFixas).forEach(x => sub += (parseFloat(x.val) || 0));
-  if (d.receitasVariaveis) Object.values(d.receitasVariaveis).forEach(x => sub += (parseFloat(x.val) || 0));
-  return sub;
-}
-
-function limite(cat) {
-  return receitaTotal() * percentualOrcamento(cat) / 100;
-}
-
-function realizado(cat) {
-  const d = getPeriodoAtual();
-  if (!d.despesas) return 0;
-  return Object.values(d.despesas).filter(x => x.cat === cat).reduce((s, x) => s + (parseFloat(x.val) || 0), 0);
+function textoVigencia() {
+  const chave = chaveSelecionada();
+  const periodo = `${DB_STATE.mesSel}/${DB_STATE.anoSel}`;
+  if (mesJaPassou(chave)) return `Mês passado: mudanças valem só para ${periodo}.`;
+  const proxima = Object.keys(DB_STATE.estruturas).filter(k => k > chave).sort()[0];
+  const ate = proxima ? `, até a versão já salva em ${proxima.slice(5)}/${proxima.slice(0, 4)}` : ' em diante';
+  return `Mudanças valem de ${periodo}${ate}. Meses anteriores não mudam.`;
 }
 
 function showScreen(screenId) {
@@ -1158,8 +1267,7 @@ function showScreen(screenId) {
 }
 
 let realtimeBound = false;
-let dadosRef = null;
-let patrimonioRef = null;
+let refsAtivas = [];
 
 function tratarErroAuth(error) {
   const code = error && error.code ? error.code : '';
@@ -1177,10 +1285,12 @@ function tratarErroAuth(error) {
 }
 
 function encerrarEscutaRealtime() {
-  if (dadosRef) dadosRef.off();
-  if (patrimonioRef) patrimonioRef.off();
-  dadosRef = null;
-  patrimonioRef = null;
+  refsAtivas.forEach(ref => ref.off());
+  refsAtivas = [];
+  DB_STATE.estruturaPronta = false;
+  rascunho = null;
+  formBalanco = null;
+  fecharFlutuante();
   realtimeBound = false;
 }
 
@@ -1203,7 +1313,8 @@ function carregarPerfilUsuario(user, tentativa = 0) {
     ativarEscutaRealtime();
     renderAll();
   }).catch(() => {
-    showToast('Não foi possível carregar o seu perfil.', 'error');
+    showToast('Esta conta não tem acesso a este painel.', 'error');
+    auth.signOut();
   });
 }
 
@@ -1251,54 +1362,6 @@ function handleLogin() {
     .finally(() => setButtonLoading(btn, false));
 }
 
-function handleRegister() {
-  const cpf = document.getElementById('reg-cpf').value.trim().replace(/\D/g,'');
-  const nome = document.getElementById('reg-nome').value.trim();
-  const email = document.getElementById('reg-email').value.trim().toLowerCase();
-  const senha = document.getElementById('reg-senha').value;
-  const confSenha = document.getElementById('reg-confirmar-senha').value;
-  const naoRobo = document.getElementById('reg-capsula').checked;
-  const errEl = document.getElementById('register-error-msg');
-  const btn = document.getElementById('btn-do-register');
-  errEl.style.display = 'none';
-
-  if (cpf.length !== 11 || !nome || !email || !senha || !confSenha || !naoRobo) {
-    errEl.textContent = 'Preencha todos os campos e confirme o seu cadastro.';
-    errEl.style.display = 'block';
-    return;
-  }
-  if (senha.length < 6) {
-    errEl.textContent = 'A senha precisa ter pelo menos 6 caracteres.';
-    errEl.style.display = 'block';
-    return;
-  }
-  if (senha !== confSenha) {
-    errEl.textContent = 'As senhas não coincidem.';
-    errEl.style.display = 'block';
-    return;
-  }
-  if (!ALLOWED_USERS[cpf]) {
-    errEl.textContent = 'Este CPF não está autorizado para este painel.';
-    errEl.style.display = 'block';
-    return;
-  }
-
-  setButtonLoading(btn, true, 'Criando conta...');
-  auth.createUserWithEmailAndPassword(email, senha)
-    .then(cred => database.ref(`users/${cred.user.uid}`).set({
-      uid: cred.user.uid,
-      cpf,
-      nome: ALLOWED_USERS[cpf],
-      email
-    }))
-    .then(() => showToast('Conta criada com sucesso. Bem-vindo(a)!', 'success'))
-    .catch(error => {
-      errEl.textContent = tratarErroAuth(error);
-      errEl.style.display = 'block';
-    })
-    .finally(() => setButtonLoading(btn, false));
-}
-
 function handleLogout() {
   auth.signOut()
     .then(() => {
@@ -1311,21 +1374,25 @@ function handleLogout() {
 function ativarEscutaRealtime() {
   if (realtimeBound) return;
   realtimeBound = true;
-  dadosRef = financeRef('dadosAnos');
-  patrimonioRef = financeRef('patrimonioBase');
+  const falha = () => showToast('Não foi possível sincronizar os dados.', 'error');
+  const escutar = (no, aoReceber) => {
+    const ref = financeRef(no);
+    refsAtivas.push(ref);
+    ref.on('value', snapshot => { aoReceber(snapshot); renderAll(); }, falha);
+  };
 
-  dadosRef.on('value', snapshot => {
-    DB_STATE.dadosAnos = snapshot.val() || {};
-    renderAll();
-  }, () => showToast('Não foi possível sincronizar os dados.', 'error'));
+  const recebidos = new Set();
+  const marcar = no => { recebidos.add(no); DB_STATE.estruturaPronta = recebidos.size === 3; };
 
-  patrimonioRef.on('value', snapshot => {
-    DB_STATE.patrimonioBase = snapshot.exists() ? snapshot.val() : 0;
-    renderRelatorio();
-  }, () => showToast('Não foi possível sincronizar o patrimônio.', 'error'));
+  escutar('dadosAnos', s => { DB_STATE.dadosAnos = s.val() || {}; marcar('dadosAnos'); });
+  escutar('estruturas', s => { DB_STATE.estruturas = s.val() || {}; marcar('estruturas'); });
+  escutar('estruturasMes', s => { DB_STATE.estruturasMes = s.val() || {}; marcar('estruturasMes'); });
+  escutar('balanco', s => { DB_STATE.balanco = s.val() || {}; });
+  escutar('patrimonioBase', s => { DB_STATE.patrimonioBase = s.exists() ? s.val() : 0; });
 }
 
 function switchTab(tabName, clickedBtn) {
+  fecharFlutuante();
   document.querySelectorAll('.tab-content').forEach(t => {
     t.style.display = 'none';
     t.setAttribute('aria-hidden', 'true');
@@ -1346,6 +1413,7 @@ function switchTab(tabName, clickedBtn) {
 
 function renderAll() {
   document.querySelectorAll('.label-periodo').forEach(el => { el.textContent = DB_STATE.mesSel + '/' + DB_STATE.anoSel; });
+  renderOpcoesCategoria();
   const activeBtn = document.querySelector('.nav-item.active');
   renderTab(activeBtn ? activeBtn.dataset.tab : 'captacao');
 }
@@ -1359,6 +1427,10 @@ function renderTab(tab) {
 }
 
 function trocarPeriodo() {
+  fecharFlutuante();
+  if (rascunho) showToast('Edição do orçamento descartada ao trocar de mês.', 'error');
+  rascunho = null;
+  formBalanco = null;
   DB_STATE.anoSel = document.getElementById('ano-select').value;
   DB_STATE.mesSel = document.getElementById('mes-select').value;
   sincronizarDataFormulario();
@@ -1422,78 +1494,265 @@ function addReceita() {
   });
 }
 
+/* ===== Orçamento ===== */
+let rascunho = null; // cópia em edição das caixas e categorias
+
+function renderAlocacao(estr) {
+  const total = totalPct(estr);
+  const receita = receitaTotal();
+  const dif = arredondar(100 - total);
+  const box = document.getElementById('aloc-box');
+  box.className = 'aloc-box ' + (dif === 0 ? 'ok' : dif > 0 ? 'falta' : 'passou');
+  document.getElementById('aloc-pct').textContent = fmtPct(total);
+  document.getElementById('aloc-msg').textContent = dif === 0
+    ? `✓ 100% distribuído · ${fmt(receita)}`
+    : dif > 0
+      ? `Faltam ${fmtPct(dif)} (${fmt(receita * dif / 100)})`
+      : `Passou ${fmtPct(-dif)} (${fmt(receita * -dif / 100)})`;
+  const escala = Math.max(total, 100);
+  document.getElementById('aloc-bar').innerHTML = estr.caixas.map(cx =>
+    `<span style="width:${cx.cats.reduce((s, c) => s + c.pct, 0) / escala * 100}%;background:${cx.cor}" title="${escapeHtml(cx.nome)}"></span>`
+  ).join('');
+  document.getElementById('aloc-hint').textContent = textoVigencia();
+}
+
 function renderOrcamento() {
-  const d = getPeriodoAtual(); const total = receitaTotal();
-  const el = document.getElementById('orcamento-list'); el.innerHTML = '';
-  caixasConfig.forEach(cx => {
-    const totalPct = cx.cats.reduce((s, cat) => s + percentualOrcamento(cat, d), 0);
-    const card = document.createElement('div'); card.className = 'caixa-card';
-    let rows = cx.cats.map(cat => {
-      const pct = percentualOrcamento(cat, d);
-      return `<div class="caixa-row"><span class="cr-name">${cat}</span><span class="cr-val">${fmt(total*pct/100)} <small>(${pct}%)</small></span></div>
-        <div class="pct-slider"><input type="range" min="0" max="40" value="${pct}" data-cat="${cat}" class="slider-orcamento-dinamico" style="accent-color:${cx.cor}"></div>`;
+  if (rascunho) { renderAlocacao(rascunho); return; } // não apaga o que está sendo digitado
+  const estr = estruturaAtual();
+  const total = receitaTotal();
+  const el = document.getElementById('orcamento-list');
+  const focado = document.activeElement?.classList.contains('pct-num') ? document.activeElement.dataset.cat : null;
+  renderAlocacao(estr);
+
+  el.innerHTML = `<div class="orc-actions"><button class="btn-sec" data-acao="editar"><i class="ti ti-pencil"></i> Editar caixas e categorias</button></div>` +
+    estr.caixas.map(cx => {
+      const pctCaixa = arredondar(cx.cats.reduce((s, c) => s + c.pct, 0));
+      const linhas = cx.cats.map(c => `<div class="caixa-row"><span class="cr-name">${escapeHtml(c.nome)}</span><span class="cr-val" data-valor="${escapeHtml(c.id)}">${fmt(total * c.pct / 100)}</span></div>
+        <div class="pct-row">
+          <input type="range" min="0" max="100" step="1" value="${c.pct}" data-cat="${escapeHtml(c.id)}" class="slider-orc" style="accent-color:${cx.cor}" aria-label="Percentual de ${escapeHtml(c.nome)}">
+          <input type="number" min="0" max="100" step="0.5" inputmode="decimal" value="${c.pct}" data-cat="${escapeHtml(c.id)}" class="pct-num" aria-label="Percentual de ${escapeHtml(c.nome)}"><span>%</span>
+        </div>`).join('');
+      return `<div class="caixa-card"><div class="caixa-head" style="background:${cx.cor}12"><span class="tag" style="background:${cx.cor};color:#fff">${escapeHtml(cx.nome)}</span><strong>${fmt(total * pctCaixa / 100)} (${fmtPct(pctCaixa)})</strong></div><div class="caixa-body">${linhas || '<div class="caixa-row">Sem categorias.</div>'}</div></div>`;
     }).join('');
-    card.innerHTML = `<div class="caixa-head" style="background:${cx.cor}12"><span class="tag" style="background:${cx.cor};color:#fff">${cx.nome}</span><strong>${fmt(total*totalPct/100)} (${totalPct}%)</strong></div><div class="caixa-body">${rows}</div>`;
-    el.appendChild(card);
-  });
+
+  if (focado) Array.from(el.querySelectorAll('.pct-num')).find(i => i.dataset.cat === focado)?.focus();
+}
+
+function mudarPercentual(alvo, salvar) {
+  const pct = Math.min(100, Math.max(0, arredondar(parseBr(alvo.value))));
+  const estr = estruturaAtual();
+  const cat = todasCats(estr).find(c => c.id === alvo.dataset.cat);
+  if (!cat) return;
+  estr.caixas.forEach(cx => cx.cats.forEach(c => { if (c.id === cat.id) c.pct = pct; }));
+  const linha = alvo.closest('.pct-row');
+  linha.querySelectorAll('input').forEach(i => { if (i !== alvo || salvar) i.value = pct; });
+  linha.previousElementSibling.querySelector('.cr-val').textContent = fmt(receitaTotal() * pct / 100);
+  renderAlocacao(estr);
+  if (salvar) salvarEstrutura(estr).catch(() => renderOrcamento());
+}
+
+function renderEditor() {
+  const el = document.getElementById('orcamento-list');
+  const opcoesCaixa = atual => rascunho.caixas.map((cx, i) => `<option value="${i}" ${i === atual ? 'selected' : ''}>${escapeHtml(cx.nome)}</option>`).join('');
+  const acoes = `<div class="orc-actions"><button class="btn-sec" data-acao="cancelar">Cancelar</button><button class="btn-sec primary" data-acao="salvar">Salvar orçamento</button></div>`;
+
+  el.innerHTML = acoes + rascunho.caixas.map((cx, i) => `<div class="caixa-card" data-cx="${i}">
+      <div class="ed-box" style="background:${cx.cor}12;border-top:0">
+        <div class="ed-line">
+          <input type="color" value="${cx.cor}" data-campo="cor" aria-label="Cor da caixa">
+          <input type="text" value="${escapeHtml(cx.nome)}" data-campo="nome" aria-label="Nome da caixa">
+          <button class="ico-btn danger" data-acao="del-caixa" aria-label="Remover caixa"><i class="ti ti-trash"></i></button>
+        </div>
+        <div class="ed-line"><label>Meta R$ (opcional)</label><input type="text" inputmode="decimal" value="${cx.meta || ''}" data-campo="meta" aria-label="Meta da caixa"></div>
+      </div>
+      ${cx.cats.map((c, j) => `<div class="ed-box" data-cat-idx="${j}">
+        <div class="ed-line">
+          <input type="color" value="${c.cor}" data-campo="cor" aria-label="Cor da categoria">
+          <input type="text" value="${escapeHtml(c.nome)}" data-campo="nome" aria-label="Nome da categoria">
+          <input type="number" class="pct-num" min="0" max="100" step="0.5" inputmode="decimal" value="${c.pct}" data-campo="pct" aria-label="Percentual"><span>%</span>
+        </div>
+        <div class="ed-line">
+          <select data-campo="tipo" aria-label="Tipo"><option value="gasto" ${c.tipo === 'gasto' ? 'selected' : ''}>Gasto</option><option value="investimento" ${c.tipo === 'investimento' ? 'selected' : ''}>Investimento</option></select>
+          <select data-campo="mover" aria-label="Mover para a caixa">${opcoesCaixa(i)}</select>
+          <button class="ico-btn" data-acao="subir" aria-label="Subir"><i class="ti ti-arrow-up"></i></button>
+          <button class="ico-btn danger" data-acao="del-cat" aria-label="Remover categoria"><i class="ti ti-trash"></i></button>
+        </div>
+      </div>`).join('')}
+      <button class="bal-add" data-acao="add-cat">+ Adicionar categoria</button>
+    </div>`).join('') +
+    `<div class="orc-actions"><button class="btn-sec" data-acao="add-caixa"><i class="ti ti-plus"></i> Nova caixa</button></div>` + acoes;
+  renderAlocacao(rascunho);
+}
+
+function campoDoEditor(alvo) {
+  const campo = alvo.dataset.campo;
+  const cartao = alvo.closest('[data-cx]');
+  if (!campo || !cartao) return;
+  const caixa = rascunho.caixas[Number(cartao.dataset.cx)];
+  const linha = alvo.closest('[data-cat-idx]');
+  const item = linha ? caixa.cats[Number(linha.dataset.catIdx)] : caixa;
+
+  if (campo === 'pct') item.pct = Math.min(100, Math.max(0, arredondar(parseBr(alvo.value))));
+  else if (campo === 'meta') item.meta = parseBr(alvo.value);
+  else if (campo === 'mover') {
+    const destino = rascunho.caixas[Number(alvo.value)];
+    if (destino === caixa) return;
+    caixa.cats.splice(caixa.cats.indexOf(item), 1);
+    destino.cats.push(item);
+    renderEditor();
+    return;
+  } else item[campo] = alvo.value;
+  renderAlocacao(rascunho);
+}
+
+function acaoDoOrcamento(botao) {
+  const acao = botao.dataset.acao;
+  if (acao === 'editar') {
+    if (!DB_STATE.estruturaPronta) { showToast('Aguarde a sincronização terminar.', 'error'); return; }
+    rascunho = estruturaAtual();
+    renderEditor();
+    return;
+  }
+  if (!rascunho) return;
+  if (acao === 'cancelar') { rascunho = null; renderOrcamento(); return; }
+  if (acao === 'salvar') {
+    if (rascunho.caixas.some(cx => !cx.nome.trim() || cx.cats.some(c => !c.nome.trim()))) {
+      alert('Dê um nome para todas as caixas e categorias.'); return;
+    }
+    const total = totalPct(rascunho);
+    if (total !== 100 && !confirm(`A distribuição está em ${fmtPct(total)}, não em 100%. Salvar assim mesmo?`)) return;
+    const salvo = rascunho;
+    rascunho = null;
+    salvarEstrutura(salvo)
+      .then(() => { showToast('Orçamento salvo.', 'success'); renderAll(); })
+      .catch(() => { rascunho = salvo; renderEditor(); });
+    return;
+  }
+
+  const cartao = botao.closest('[data-cx]');
+  const i = cartao ? Number(cartao.dataset.cx) : -1;
+  const j = Number(botao.closest('[data-cat-idx]')?.dataset.catIdx);
+  const caixa = rascunho.caixas[i];
+
+  if (acao === 'add-caixa') rascunho.caixas.push({ id: novoId('cx'), nome: `Caixa ${rascunho.caixas.length + 1}`, cor: '#2a78d6', meta: 0, cats: [] });
+  if (acao === 'add-cat') caixa.cats.push({ id: novoId('c'), nome: 'Nova categoria', cor: caixa.cor, pct: 0, tipo: 'gasto', verde: false });
+  if (acao === 'subir' && j > 0) [caixa.cats[j - 1], caixa.cats[j]] = [caixa.cats[j], caixa.cats[j - 1]];
+  if (acao === 'del-cat') {
+    if (!confirm(`Remover "${caixa.cats[j].nome}" do orçamento? Os lançamentos já feitos continuam no histórico.`)) return;
+    rascunho.arquivadas.push(...caixa.cats.splice(j, 1));
+  }
+  if (acao === 'del-caixa') {
+    if (!confirm(`Remover "${caixa.nome}" e suas categorias? Os lançamentos já feitos continuam no histórico.`)) return;
+    rascunho.arquivadas.push(...caixa.cats);
+    rascunho.caixas.splice(i, 1);
+  }
+  renderEditor();
+}
+
+/* ===== Registro ===== */
+const gruposFechados = new Set();
+
+function renderOpcoesCategoria() {
+  const select = document.getElementById('desp-cat');
+  const escolhida = select.value;
+  select.innerHTML = '<option value="">Selecione a Categoria</option>' + estruturaAtual().caixas.map(cx =>
+    `<optgroup label="${escapeHtml(cx.nome)}">${cx.cats.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.nome)}</option>`).join('')}</optgroup>`
+  ).join('');
+  select.value = escolhida;
+  if (select.selectedIndex < 0) select.value = '';
+}
+
+const ehPositivo = cat => cat.tipo === 'investimento' || cat.verde;
+const primeiroNomeDe = dono => String(dono).split(' ')[0].toLowerCase();
+
+/* Lançamentos do mês agrupados por categoria, na ordem do orçamento. */
+function agruparPorCategoria(estr) {
+  const mapa = new Map();
+  Object.entries(getPeriodoAtual().despesas)
+    .sort(([ka, a], [kb, b]) => (b.data || '').localeCompare(a.data || '') || kb.localeCompare(ka))
+    .forEach(([key, x]) => {
+      if (!mapa.has(x.cat)) mapa.set(x.cat, []);
+      mapa.get(x.cat).push({ key, ...x });
+    });
+  const ordem = todasCats(estr).map(c => c.id);
+  const ids = [...ordem.filter(id => mapa.has(id)), ...[...mapa.keys()].filter(id => !ordem.includes(id))];
+  return ids.map(id => ({ cat: infoCat(id, estr), itens: mapa.get(id) }));
+}
+
+function htmlLancamento(x, cat, comExcluir) {
+  const gessyca = primeiroNomeDe(x.dono) === 'gessyca';
+  const positivo = ehPositivo(cat);
+  const valor = positivo ? fmt(x.val) : fmtNegativo(x.val);
+  return `<div class="desp-item">
+    <span class="desp-dot" style="background:${cat.cor}"></span>
+    <div class="desp-info">
+      <div class="di-desc">${escapeHtml(x.desc)}<span class="lbl-dono ${gessyca ? 'gessyca' : 'andre'}">${gessyca ? 'Gessyca' : 'André'}</span></div>
+      <div class="di-cat">${x.data ? formatarDataCurta(x.data) : ''}</div>
+    </div>
+    <div class="desp-val-wrapper" aria-label="${positivo ? 'Investimento' : 'Gasto'}: ${valor}">
+      <div class="desp-val" style="color:${positivo ? '#0f6e56' : '#e24b4a'}">${valor}</div>
+    </div>
+    ${comExcluir ? `<button data-key="${escapeHtml(x.key)}" class="desp-del btn-del-despesa-dinamico" aria-label="Excluir lançamento"><i class="ti ti-trash"></i></button>` : ''}
+  </div>`;
 }
 
 function renderRegistro() {
-  const d = getPeriodoAtual(); const el = document.getElementById('list-despesas'); el.innerHTML = '';
-  if (!d.despesas) { el.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;padding:1rem">Nenhum lançamento registrado.</p>'; return; }
-  Object.keys(d.despesas)
-    .sort((a, b) => {
-      const da = d.despesas[a]?.data || '';
-      const db = d.despesas[b]?.data || '';
-      return db.localeCompare(da) || b.localeCompare(a);
-    })
-    .forEach(key => {
-    const x = d.despesas[key]; const cor = catColors[x.cat] || '#64748b';
-    const primeiroNome = String(x.dono).split(' ')[0].toLowerCase();
-    const donoClass = primeiroNome === 'gessyca' ? 'gessyca' : 'andre';
-    
-    const ehAporteOuEducacao = investimentoCats.includes(x.cat) || x.cat === 'Educação';
-    
-    /* AQUI TRATAMOS O EXIBIÇÃO DO NÚMERO NEGATIVO CONFORME PEDIDO */
-    const valorExibido = ehAporteOuEducacao ? fmt(x.val) : fmtNegativo(x.val);
-
-    const div = document.createElement('div'); div.className = 'desp-item';
-    div.innerHTML = `<span class="desp-dot" style="background:${cor}"></span>
-      <div class="desp-info">
-        <div class="di-desc">${escapeHtml(x.desc)}<span class="lbl-dono ${donoClass}">${primeiroNome === 'gessyca'?'Gessyca':'André'}</span></div>
-        <div class="di-cat">${x.cat}${x.data ? ` · ${formatarDataCurta(x.data)}` : ''}</div>
-      </div>
-      <div class="desp-val-wrapper" aria-label="${ehAporteOuEducacao ? 'Investimento' : 'Gasto'}: ${valorExibido}">
-        <div class="desp-val" style="color:${ehAporteOuEducacao?'#0f6e56':'#e24b4a'}">${valorExibido}</div>
-      </div>
-      <button data-key="${key}" class="desp-del btn-del-despesa-dinamico" aria-label="Excluir lançamento"><i class="ti ti-trash"></i></button>`;
-    el.appendChild(div);
-  });
+  const el = document.getElementById('list-despesas');
+  const grupos = agruparPorCategoria(estruturaAtual());
+  if (!grupos.length) { el.innerHTML = '<p style="font-size:13px;color:#64748b;text-align:center;padding:1rem">Nenhum lançamento registrado.</p>'; return; }
+  el.innerHTML = grupos.map(({ cat, itens }) => {
+    const aberto = !gruposFechados.has(cat.id);
+    const total = somar(itens);
+    return `<div class="grupo ${aberto ? '' : 'fechado'}">
+      <button class="grupo-head" data-grupo="${escapeHtml(cat.id)}" aria-expanded="${aberto}">
+        <i class="ti ti-chevron-down gh-seta"></i><span class="desp-dot" style="background:${cat.cor}"></span>
+        <span class="gh-nome">${escapeHtml(cat.nome)}${cat.removida ? ' (removida)' : ''}</span>
+        <span class="gh-qtd">${itens.length} ${itens.length === 1 ? 'item' : 'itens'}</span>
+        <span class="gh-total" style="color:${ehPositivo(cat) ? '#0f6e56' : '#e24b4a'}">${ehPositivo(cat) ? fmt(total) : fmtNegativo(total)}</span>
+      </button>
+      <div class="grupo-body">${itens.map(x => htmlLancamento(x, cat, true)).join('')}</div>
+    </div>`;
+  }).join('');
 }
 
 function addDespesa() {
   const cat = document.getElementById('desp-cat').value;
   const desc = document.getElementById('desp-desc').value.trim();
   const val = parseBr(document.getElementById('desp-val').value);
+  const data = document.getElementById('desp-data').value;
   const donoCompleto = DB_STATE.currentUser ? DB_STATE.currentUser.nome : 'André';
   const dono = donoCompleto.split(' ')[0];
 
-  if (!cat || !desc || val <= 0) { alert('Por favor, preencha todos os campos com valores válidos!'); return; }
-  financeRef(`dadosAnos/${DB_STATE.anoSel}/${DB_STATE.mesSel}/despesas`).push({
-    cat,
-    desc,
-    val,
-    dono,
-    data: document.getElementById('desp-data').value
-  }).then(() => {
+  if (!cat || !desc || val <= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(data)) { alert('Por favor, preencha todos os campos com valores válidos!'); return; }
+
+  // O lançamento vai para o mês da data escolhida.
+  const ano = data.slice(0, 4);
+  const mes = ordemMeses[Number(data.slice(5, 7)) - 1];
+  const outroMes = ano !== DB_STATE.anoSel || mes !== DB_STATE.mesSel;
+  if (outroMes) {
+    const destino = estruturaDoMes(ano, mes);
+    if (!todasCats(destino).some(c => c.id === cat)) { alert(`Essa categoria não existe no orçamento de ${mes}/${ano}.`); return; }
+  }
+  lembrarData(data);
+
+  financeRef(`dadosAnos/${ano}/${mes}/despesas`).push({ cat, desc, val, dono, data }).then(() => {
     document.getElementById('desp-desc').value = '';
     document.getElementById('desp-val').value = '';
-    showToast('Movimentação registrada.', 'success');
+    if (outroMes) {
+      const seletorAno = document.getElementById('ano-select');
+      if (!Array.from(seletorAno.options).some(o => o.value === ano)) seletorAno.add(new Option(ano, ano));
+      seletorAno.value = ano;
+      document.getElementById('mes-select').value = mes;
+      trocarPeriodo();
+    }
+    showToast(`Movimentação registrada em ${mes}/${ano}.`, 'success');
     document.getElementById('desp-desc').focus();
   }).catch(() => showToast('Não foi possível registrar a movimentação.', 'error'));
 }
 
+/* ===== Controle ===== */
 function toggleControlFilter(type) {
+  fecharFlutuante();
   DB_STATE.currentControlTab = type;
   document.getElementById('btn-ctrl-gasto').classList.toggle('active', type === 'Gasto');
   document.getElementById('btn-ctrl-inv').classList.toggle('active', type === 'Investimento');
@@ -1501,49 +1760,149 @@ function toggleControlFilter(type) {
 }
 
 function renderControle() {
-  const d = getPeriodoAtual(); const el = document.getElementById('termometro-list'); el.innerHTML = '';
-  const despesasLista = d.despesas ? Object.values(d.despesas) : [];
-  const mode = DB_STATE.currentControlTab;
+  const estr = estruturaAtual();
+  const receita = receitaTotal();
+  const despesas = Object.values(getPeriodoAtual().despesas);
+  const modoGasto = DB_STATE.currentControlTab === 'Gasto';
+  const tipo = modoGasto ? 'gasto' : 'investimento';
+  const el = document.getElementById('termometro-list');
 
-  document.getElementById('lbl-total-orcado').textContent = mode === 'Gasto' ? 'Orçado para Consumo' : 'Orçado para Aportes';
-  document.getElementById('lbl-total-realizado').textContent = mode === 'Gasto' ? 'Gasto Realizado' : 'Aportado Realizado';
+  document.getElementById('lbl-total-orcado').textContent = modoGasto ? 'Orçado para Consumo' : 'Orçado para Aportes';
+  document.getElementById('lbl-total-realizado').textContent = modoGasto ? 'Gasto Realizado' : 'Aportado Realizado';
 
-  let totalOrcado = 0; let totalRealizado = 0;
+  let totalOrcado = 0;
+  let totalRealizado = 0;
 
-  Object.keys(DEFAULT_BUDGET_PERCENTAGES).forEach(cat => {
-    const ehInvestimento = investimentoCats.includes(cat);
-    if ((mode === 'Gasto' && ehInvestimento) || (mode === 'Investimento' && !ehInvestimento)) return;
+  const cartao = cat => {
+    const itens = despesas.filter(x => x.cat === cat.id);
+    const real = somar(itens);
+    const lim = receita * cat.pct / 100;
+    if (!(cat.pct > 0 || real > 0)) return null;
+    totalOrcado += lim;
+    totalRealizado += real;
+    const andre = somar(itens.filter(x => ['andre', 'andré'].includes(primeiroNomeDe(x.dono))));
+    const gessyca = somar(itens.filter(x => primeiroNomeDe(x.dono) === 'gessyca'));
+    const saldo = lim - real;
+    const estourou = saldo < 0 && modoGasto;
+    const uso = lim > 0 ? real / lim * 100 : (real > 0 ? 100 : 0);
+    const status = modoGasto
+      ? (estourou ? '🔴 Excedido' : '🟢 Sob Controle')
+      : (saldo <= 0.005 ? '🟢 Meta batida' : '🟡 Em andamento');
+    return {
+      real, lim,
+      html: `<div class="termo-item ${estourou ? 'estourou' : ''}" style="--cat:${cat.cor}" data-cat="${escapeHtml(cat.id)}" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="termo-top"><span class="ti-name">${escapeHtml(cat.nome)}${cat.removida ? ' (removida)' : ''}</span><span class="ti-status ${estourou ? 'status-over' : 'status-ok'}">${status}</span></div>
+        <div class="termo-bar-bg"><div class="termo-bar-fill" style="width:${Math.min(100, uso)}%;background:${estourou ? '#e24b4a' : cat.cor}"></div></div>
+        <div class="termo-vals"><span>Realizado: <strong style="color:${modoGasto ? '#e24b4a' : '#0f6e56'}">${modoGasto ? fmtNegativo(real) : fmt(real)}</strong> / ${fmt(lim)} · ${Math.round(uso)}%</span><span><strong>${fmt(Math.abs(saldo))}</strong></span></div>
+        <div class="termo-split-row"><span>👨 André: ${fmt(andre)}</span><span>👩 Gessyca: ${fmt(gessyca)}</span></div>
+      </div>`
+    };
+  };
 
-    const lim = limite(cat); const real = realizado(cat);
-    const pct = percentualOrcamento(cat, d);
-    
-    if(pct > 0 || real > 0) {
-      totalOrcado += lim; totalRealizado += real;
-      const realAndre = despesasLista.filter(x => x.cat === cat && (String(x.dono).split(' ')[0].toLowerCase() === 'andre' || String(x.dono).split(' ')[0].toLowerCase() === 'andré')).reduce((s,x)=>s+(parseFloat(x.val)||0), 0);
-      const realGessyca = despesasLista.filter(x => x.cat === cat && String(x.dono).split(' ')[0].toLowerCase() === 'gessyca').reduce((s,x)=>s+(parseFloat(x.val)||0), 0);
+  const bloco = (titulo, cats) => {
+    const cartoes = cats.map(cartao).filter(Boolean);
+    if (!cartoes.length) return '';
+    const real = cartoes.reduce((s, c) => s + c.real, 0);
+    const lim = cartoes.reduce((s, c) => s + c.lim, 0);
+    return `<div class="ctrl-caixa-titulo"><span>${escapeHtml(titulo)}</span><span>${fmt(real)} / ${fmt(lim)}</span></div>${cartoes.map(c => c.html).join('')}`;
+  };
 
-      const saldo = lim - real; const pctBar = lim > 0 ? Math.min(100, real/lim*100) : 0;
-      
-      /* REQUISITO DE COR E SINAL ADAPTADO NO TERMÔMETRO TAMBÉM */
-      const realExibido = mode === 'Gasto' ? fmtNegativo(real) : fmt(real);
+  const ativas = new Set(todasCats(estr).map(c => c.id));
+  const removidas = [...new Set(despesas.map(x => x.cat))].filter(id => !ativas.has(id)).map(id => infoCat(id, estr));
 
-      const item = document.createElement('div'); item.className = 'termo-item';
-      item.innerHTML = `<div class="termo-top"><span class="ti-name">${cat}</span><span class="ti-status ${saldo<0?'status-over':'status-ok'}">${saldo<0?'🔴 Excedido':'🟢 Sob Controle'}</span></div>
-        <div class="termo-bar-bg"><div class="termo-bar-fill" style="width:${pctBar}%;background:${saldo<0?'#e24b4a':catColors[cat]}"></div></div>
-        <div class="termo-vals"><span>Realizado: <strong style="color:${mode==='Gasto'?'#e24b4a':'#0f6e56'}">${realExibido}</strong> / ${fmt(lim)}</span><span> <strong>${fmt(Math.abs(saldo))}</strong></span></div>
-        <div class="termo-split-row"><span>👨 André: ${fmt(realAndre)}</span><span>👩 Gessyca: ${fmt(realGessyca)}</span></div>`;
-      el.appendChild(item);
-    }
-  });
+  el.innerHTML = estr.caixas.map(cx => bloco(cx.nome, cx.cats.filter(c => c.tipo === tipo))).join('')
+    + bloco('Fora do orçamento', removidas.filter(c => c.tipo === tipo))
+    || '<p style="font-size:13px;color:#64748b;text-align:center;padding:1rem">Nada para mostrar neste mês.</p>';
+
+  const uso = totalOrcado > 0 ? totalRealizado / totalOrcado * 100 : 0;
+  document.getElementById('ctrl-barra').style.width = `${Math.min(100, uso)}%`;
+  document.getElementById('ctrl-barra').style.background = modoGasto && uso > 100 ? '#e24b4a' : '#159a6f';
+  document.getElementById('ctrl-uso').textContent = `${Math.round(uso)}% do orçado`;
   document.getElementById('ctrl-receita').textContent = fmt(totalOrcado);
-  document.getElementById('ctrl-gasto').textContent = mode === 'Gasto' ? fmtNegativo(totalRealizado) : fmt(totalRealizado);
-  if (mode === 'Gasto') {
-     document.getElementById('ctrl-gasto').style.color = '#e24b4a';
-  } else {
-     document.getElementById('ctrl-gasto').style.color = '#1e293b';
+  const realizadoEl = document.getElementById('ctrl-gasto');
+  realizadoEl.textContent = modoGasto ? fmtNegativo(totalRealizado) : fmt(totalRealizado);
+  realizadoEl.style.color = modoGasto ? '#e24b4a' : '#1e293b';
+}
+
+/* ===== Janela flutuante com os lançamentos da categoria ===== */
+const temMouse = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+let timerFlutuante;
+let categoriaAberta = null;
+
+function abrirFlutuante(cartao) {
+  clearTimeout(timerFlutuante);
+  const estr = estruturaAtual();
+  const cat = infoCat(cartao.dataset.cat, estr);
+  const grupo = agruparPorCategoria(estr).find(g => g.cat.id === cat.id);
+  const janela = document.getElementById('flutuante');
+  categoriaAberta = cat.id;
+  const qtd = grupo ? grupo.itens.length : 0;
+  document.getElementById('fl-titulo').textContent = `${cat.nome} · ${qtd} ${qtd === 1 ? 'item' : 'itens'} · ${fmt(grupo ? somar(grupo.itens) : 0)}`;
+  document.getElementById('fl-body').innerHTML = grupo
+    ? grupo.itens.map(x => htmlLancamento(x, cat, false)).join('')
+    : '<p style="font-size:13px;color:#64748b;padding:8px">Nenhum lançamento nesta categoria.</p>';
+
+  const mouse = temMouse();
+  janela.className = `flutuante aberta ${mouse ? '' : 'sheet'}`;
+  document.getElementById('fl-fundo').classList.toggle('aberta', !mouse);
+  janela.style.left = janela.style.top = '';
+  document.getElementById('fl-body').scrollTop = 0;
+  if (mouse) {
+    const r = cartao.getBoundingClientRect();
+    const largura = janela.offsetWidth;
+    const altura = janela.offsetHeight;
+    const cabeDireita = r.right + 10 + largura < window.innerWidth;
+    const cabeEsquerda = r.left - 10 - largura > 0;
+    const esquerda = cabeDireita ? r.right + 10 : cabeEsquerda ? r.left - 10 - largura : Math.max(8, r.right - largura);
+    let topo = cabeDireita || cabeEsquerda ? r.top : r.bottom + 4;
+    topo = Math.max(8, Math.min(topo, window.innerHeight - altura - 8));
+    janela.style.left = `${esquerda}px`;
+    janela.style.top = `${topo}px`;
   }
 }
 
+function fecharFlutuante() {
+  clearTimeout(timerFlutuante);
+  categoriaAberta = null;
+  document.getElementById('flutuante').classList.remove('aberta');
+  document.getElementById('fl-fundo').classList.remove('aberta');
+}
+
+function agendarFechamento() {
+  clearTimeout(timerFlutuante);
+  timerFlutuante = setTimeout(fecharFlutuante, 250);
+}
+
+function configurarFlutuante() {
+  const lista = document.getElementById('termometro-list');
+  const janela = document.getElementById('flutuante');
+  lista.addEventListener('mouseover', e => {
+    const cartao = e.target.closest('.termo-item');
+    if (!cartao || !temMouse() || cartao.contains(e.relatedTarget)) return;
+    clearTimeout(timerFlutuante);
+    timerFlutuante = setTimeout(() => abrirFlutuante(cartao), 150);
+  });
+  lista.addEventListener('mouseout', e => {
+    const cartao = e.target.closest('.termo-item');
+    if (cartao && temMouse() && !cartao.contains(e.relatedTarget)) agendarFechamento();
+  });
+  lista.addEventListener('click', e => {
+    const cartao = e.target.closest('.termo-item');
+    if (cartao) abrirFlutuante(cartao);
+  });
+  lista.addEventListener('keydown', e => {
+    const cartao = e.target.closest('.termo-item');
+    if (cartao && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirFlutuante(cartao); }
+  });
+  janela.addEventListener('mouseenter', () => clearTimeout(timerFlutuante));
+  janela.addEventListener('mouseleave', () => { if (temMouse()) agendarFechamento(); });
+  document.getElementById('fl-fechar').addEventListener('click', fecharFlutuante);
+  document.getElementById('fl-fundo').addEventListener('click', fecharFlutuante);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharFlutuante(); });
+  document.getElementById('main-content').addEventListener('scroll', () => { if (categoriaAberta) fecharFlutuante(); });
+}
+
+/* ===== Relatório ===== */
 function formatarValorAbreviado(valor) {
   const numero = Math.abs(parseFloat(valor) || 0);
   if (numero >= 1000000) return `R$ ${(numero / 1000000).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`;
@@ -1551,109 +1910,183 @@ function formatarValorAbreviado(valor) {
   return fmt(numero);
 }
 
-function renderRelatorio() {
-  const d = getPeriodoAtual();
-  const despesasLista = d.despesas ? Object.values(d.despesas) : [];
-  const totalAportesMesSel = despesasLista.filter(x => investimentoCats.includes(x.cat)).reduce((s,x)=>s+(parseFloat(x.val)||0), 0);
-  
-  let periodosParaProcessar = [];
+/* Receita, investimento e custo de cada mês, usando a estrutura daquele mês. */
+function resumoDoMes(ano, mes) {
+  const dados = DB_STATE.dadosAnos?.[ano]?.[mes];
+  if (!dados) return null;
+  const estr = estruturaDoMes(ano, mes);
+  const despesas = Object.values(dados.despesas || {});
+  const investimentos = despesas.filter(x => infoCat(x.cat, estr).tipo === 'investimento');
+  const investimento = somar(investimentos);
+  return { receita: receitaDoPeriodo(dados), investimento, custo: somar(despesas) - investimento, aportes: investimentos };
+}
+
+const CAMPOS_BALANCO = {
+  ativos: [['natureza', 'Natureza (ex.: Reserva, Renda fixa)'], ['local', 'Local (ex.: banco ou corretora)'], ['valor', 'Valor atual (R$)', true]],
+  passivos: [['nome', 'Dívida (ex.: Financiamento do carro)'], ['valorJuros', 'Valor com juros (R$)', true], ['valorPago', 'Valor pago (R$)', true], ['saldo', 'Saldo devedor (R$)', true], ['parcelas', 'Período (parcelas)']]
+};
+let formBalanco = null; // { tipo, id, caixaId }
+
+function htmlFormBalanco(item = {}) {
+  return `<div class="bal-form">${CAMPOS_BALANCO[formBalanco.tipo].map(([campo, rotulo, moeda]) =>
+    `<label>${rotulo}<input type="text" data-bal="${campo}" ${moeda ? 'inputmode="decimal"' : ''} value="${escapeHtml(moeda && item[campo] ? fmt(item[campo]) : item[campo] || '')}"></label>`).join('')}
+    <div class="orc-actions" style="margin:0"><button class="btn-sec" data-acao="bal-cancelar">Cancelar</button>${formBalanco.id ? '<button class="btn-sec" data-acao="bal-excluir">Excluir</button>' : ''}<button class="btn-sec primary" data-acao="bal-salvar">Salvar</button></div></div>`;
+}
+
+function linhaBalanco(tipo, id, titulo, detalhe, valor, caixaId = '') {
+  return `<div class="bal-item"><div class="bi-info">${escapeHtml(titulo)}<small>${escapeHtml(detalhe)}</small></div><strong>${fmt(valor)}</strong>
+    <button class="ico-btn" data-acao="bal-editar" data-tipo="${tipo}" data-id="${escapeHtml(id)}" data-caixa="${escapeHtml(caixaId)}" aria-label="Editar"><i class="ti ti-pencil"></i></button></div>`;
+}
+
+function renderBalanco(aportesPorCat) {
+  const estr = estruturaAtual();
+  const ativos = Object.entries(DB_STATE.balanco.ativos || {});
+  const passivos = Object.entries(DB_STATE.balanco.passivos || {});
+  const formAberto = (tipo, caixaId) => formBalanco && formBalanco.tipo === tipo && (tipo === 'passivos' || formBalanco.caixaId === caixaId);
+
+  // Caixas com investimento, meta ou valor lançado no balanço.
+  const caixas = estr.caixas.filter(cx => cx.meta > 0 || cx.cats.some(c => c.tipo === 'investimento') || ativos.some(([, a]) => a.caixaId === cx.id));
+  const idsCaixas = new Set(caixas.map(c => c.id));
+  if (ativos.some(([, a]) => !idsCaixas.has(a.caixaId))) caixas.push({ id: '', nome: 'Sem caixa', cor: '#64748b', meta: 0, cats: [] });
+
+  document.getElementById('bal-ativos').innerHTML = caixas.map(cx => {
+    const itens = ativos.filter(([, a]) => cx.id ? a.caixaId === cx.id : !idsCaixas.has(a.caixaId));
+    const total = itens.reduce((s, [, a]) => s + (Number(a.valor) || 0), 0);
+    const aportado = cx.cats.reduce((s, c) => s + (aportesPorCat[c.id] || 0), 0);
+    const base = itens.length ? total : aportado;
+    const pct = cx.meta > 0 ? base / cx.meta * 100 : 0;
+    const linhas = itens.map(([id, a]) => formAberto('ativos', cx.id) && formBalanco.id === id
+      ? htmlFormBalanco(a)
+      : linhaBalanco('ativos', id, a.natureza || 'Ativo', a.local || '', a.valor, cx.id)).join('');
+    const meta = cx.meta > 0
+      ? `<div class="proj-bar-bg" style="margin:6px 0 4px"><div class="proj-bar-fill" style="width:${Math.min(100, pct)}%;background:${cx.cor}"></div></div>${pct.toFixed(1)}% da meta de ${fmt(cx.meta)}${itens.length ? '' : ' (pelos aportes registrados)'}`
+      : '';
+    return `<div class="bal-card"><div class="bal-head" style="background:${cx.cor}14;border-left:4px solid ${cx.cor}"><span>${escapeHtml(cx.nome)}</span><span>${fmt(total)}</span></div>
+      ${linhas}
+      <div class="bal-foot">Aportes registrados no app: <strong>${fmt(aportado)}</strong>${meta}</div>
+      ${formAberto('ativos', cx.id) && !formBalanco.id ? htmlFormBalanco() : cx.id ? `<button class="bal-add" data-acao="bal-novo" data-tipo="ativos" data-caixa="${escapeHtml(cx.id)}">+ Adicionar ativo</button>` : ''}
+    </div>`;
+  }).join('');
+
+  const totalDivida = passivos.reduce((s, [, p]) => s + (Number(p.saldo) || 0), 0);
+  document.getElementById('bal-passivos').innerHTML = `<div class="bal-card"><div class="bal-head" style="background:#fcebeb"><span>Saldo devedor total</span><span>${fmt(totalDivida)}</span></div>
+    ${passivos.map(([id, p]) => formAberto('passivos') && formBalanco.id === id
+      ? htmlFormBalanco(p)
+      : linhaBalanco('passivos', id, p.nome || 'Dívida', [p.valorJuros ? `Com juros ${fmt(p.valorJuros)}` : '', p.valorPago ? `Pago ${fmt(p.valorPago)}` : '', p.parcelas ? `${p.parcelas} parcelas` : ''].filter(Boolean).join(' · '), p.saldo)).join('')}
+    ${formAberto('passivos') && !formBalanco.id ? htmlFormBalanco() : '<button class="bal-add" data-acao="bal-novo" data-tipo="passivos">+ Adicionar dívida</button>'}</div>`;
+
+  const aviso = document.getElementById('bal-aviso');
+  const atualizado = DB_STATE.balanco.atualizadoEm;
+  const dias = atualizado ? (Date.now() - new Date(`${atualizado}T12:00:00`).getTime()) / 86400000 : null;
+  aviso.className = 'bal-aviso' + (dias > 90 ? ' atrasado' : '');
+  aviso.textContent = atualizado
+    ? `Última atualização: ${formatarDataCurta(atualizado)}.${dias > 90 ? ' Já passou o prazo da atualização trimestral.' : ''}`
+    : 'Preencha os ativos e dívidas. Revise a cada três meses.';
+
+  return {
+    ativos: ativos.reduce((s, [, a]) => s + (Number(a.valor) || 0), 0),
+    passivos: totalDivida,
+    preenchido: ativos.length + passivos.length > 0
+  };
+}
+
+function acaoDoBalanco(botao) {
+  const acao = botao.dataset.acao;
+  if (acao === 'bal-novo' || acao === 'bal-editar') {
+    formBalanco = { tipo: botao.dataset.tipo, id: botao.dataset.id || '', caixaId: botao.dataset.caixa || '' };
+    renderRelatorio(true);
+    return;
+  }
+  if (acao === 'bal-cancelar') { formBalanco = null; renderRelatorio(true); return; }
+  if (!formBalanco) return;
+  const { tipo, id, caixaId } = formBalanco;
+  const concluir = promessa => promessa
+    .then(() => financeRef('balanco/atualizadoEm').set(hojeIso()))
+    .then(() => showToast('Balanço atualizado.', 'success'))
+    .catch(() => showToast('Não foi possível salvar o balanço.', 'error'));
+
+  if (acao === 'bal-excluir') {
+    if (!confirm('Excluir este item do balanço?')) return;
+    formBalanco = null;
+    concluir(financeRef(`balanco/${tipo}/${id}`).remove());
+    return;
+  }
+
+  const item = tipo === 'ativos' ? { caixaId } : {};
+  CAMPOS_BALANCO[tipo].forEach(([campo, , moeda]) => {
+    const valor = document.querySelector(`[data-bal="${campo}"]`).value.trim();
+    item[campo] = moeda ? parseBr(valor) : valor;
+  });
+  if (!(item.natureza || item.nome)) { alert('Preencha o primeiro campo.'); return; }
+  formBalanco = null;
+  concluir(id ? financeRef(`balanco/${tipo}/${id}`).set(item) : financeRef(`balanco/${tipo}`).push(item));
+  renderRelatorio(true);
+}
+
+function renderRelatorio(forcar = false) {
+  // Uma sincronização não pode apagar o formulário que está sendo preenchido.
+  if (!forcar && formBalanco && document.querySelector('.bal-form')) return;
+
   const anoAtualNum = parseInt(DB_STATE.anoSel);
+  let anos = [String(anoAtualNum)];
+  if (DB_STATE.filtroRelatorio === 'anterior') anos = [String(anoAtualNum - 1)];
+  if (DB_STATE.filtroRelatorio === '5anos') anos = [4, 3, 2, 1, 0].map(i => String(anoAtualNum - i));
+  if (DB_STATE.filtroRelatorio === 'total') anos = Object.keys(DB_STATE.dadosAnos).sort();
 
-  if (DB_STATE.filtroRelatorio === 'atual') {
-    periodosParaProcessar.push(String(anoAtualNum));
-  } else if (DB_STATE.filtroRelatorio === 'anterior') {
-    periodosParaProcessar.push(String(anoAtualNum - 1));
-  } else if (DB_STATE.filtroRelatorio === '5anos') {
-    for (let i = 4; i >= 0; i--) periodosParaProcessar.push(String(anoAtualNum - i));
-  } else if (DB_STATE.filtroRelatorio === 'total') {
-    periodosParaProcessar = Object.keys(DB_STATE.dadosAnos).sort();
-  }
+  const pontos = [];
+  const aportesPorCat = {};
+  let acumulado = DB_STATE.patrimonioBase;
+  let aportesMes = 0;
 
-  let pontosHistoricos = [];
-  let acumuladorPatrimonio = DB_STATE.patrimonioBase; 
-
-  Object.keys(DB_STATE.dadosAnos).sort().forEach(anoKey => {
-    ordemMeses.forEach(mesKey => {
-      const mesDados = DB_STATE.dadosAnos[anoKey]?.[mesKey];
-      if (mesDados) {
-        const mDespesas = mesDados.despesas ? Object.values(mesDados.despesas) : [];
-        const invDoMes = mDespesas.filter(x => investimentoCats.includes(x.cat)).reduce((s,x)=>s+(parseFloat(x.val)||0), 0);
-        const gastoDoMes = mDespesas.filter(x => !investimentoCats.includes(x.cat)).reduce((s,x)=>s+(parseFloat(x.val)||0), 0);
-        
-        acumuladorPatrimonio += invDoMes;
-
-        if (periodosParaProcessar.includes(anoKey)) {
-          pontosHistoricos.push({
-            label: `${mesKey.substring(0,3)}/${anoKey.substring(2)}`,
-            investimentos: acumuladorPatrimonio,
-            gastos: gastoDoMes
-          });
-        }
-      }
+  Object.keys(DB_STATE.dadosAnos).sort().forEach(ano => {
+    ordemMeses.forEach(mes => {
+      const r = resumoDoMes(ano, mes);
+      if (!r) return;
+      acumulado += r.investimento;
+      r.aportes.forEach(x => { aportesPorCat[x.cat] = (aportesPorCat[x.cat] || 0) + (parseFloat(x.val) || 0); });
+      if (ano === DB_STATE.anoSel && mes === DB_STATE.mesSel) aportesMes = r.investimento;
+      if (anos.includes(ano)) pontos.push({ label: `${mes.substring(0, 3)}/${ano.substring(2)}`, investimentos: acumulado, gastos: r.custo });
     });
   });
 
-  document.getElementById('patr-liq').textContent = fmt(acumuladorPatrimonio);
+  const balanco = renderBalanco(aportesPorCat);
+  document.getElementById('patr-rotulo').textContent = balanco.preenchido ? 'Patrimônio líquido (ativos − dívidas)' : 'Patrimônio acumulado pelos aportes';
+  document.getElementById('patr-liq').textContent = (balanco.preenchido && balanco.ativos < balanco.passivos ? '− ' : '')
+    + fmt(Math.abs(balanco.preenchido ? balanco.ativos - balanco.passivos : acumulado));
+  document.getElementById('patr-ativos').textContent = fmt(balanco.ativos);
+  document.getElementById('patr-passivos').textContent = fmt(balanco.passivos);
   document.getElementById('patr-base').textContent = fmt(DB_STATE.patrimonioBase);
-  document.getElementById('patr-aportes').textContent = fmt(totalAportesMesSel);
+  document.getElementById('patr-aportes').textContent = fmt(aportesMes);
 
-  const containerInv = document.getElementById('chart-container-investimentos'); containerInv.innerHTML = '';
-  const containerGasto = document.getElementById('chart-container-gastos'); containerGasto.innerHTML = '';
+  // Fechamento anual, como na planilha: restante = receita − custo.
+  const total = { receita: 0, investimento: 0, custo: 0 };
+  const linhas = ordemMeses.map(mes => {
+    const r = resumoDoMes(DB_STATE.anoSel, mes);
+    if (!r || !(r.receita || r.investimento || r.custo)) return '';
+    total.receita += r.receita; total.investimento += r.investimento; total.custo += r.custo;
+    return `<tr><td>${mes}</td><td>${fmt(r.receita)}</td><td>${fmt(r.investimento)}</td><td>${fmt(r.custo)}</td></tr>`;
+  }).join('');
+  const restante = total.receita - total.custo;
+  document.getElementById('fechamento-titulo').textContent = `Fechamento de ${DB_STATE.anoSel}`;
+  document.getElementById('fechamento').innerHTML = `<table class="tabela"><thead><tr><th>Mês</th><th>Receita</th><th>Investimento</th><th>Custo</th></tr></thead>
+    <tbody>${linhas || '<tr><td colspan="4">Sem lançamentos neste ano.</td></tr>'}</tbody>
+    <tfoot><tr><td>Total</td><td>${fmt(total.receita)}</td><td>${fmt(total.investimento)}</td><td>${fmt(total.custo)}</td></tr>
+    <tr><td colspan="3">Restante (receita − custo)</td><td>${restante < 0 ? '− ' : ''}${fmt(Math.abs(restante))}</td></tr></tfoot></table>`;
 
-  if (!pontosHistoricos.length) {
-    const emptyMsg = '<p style="font-size:12px;color:#64748b;margin:auto;padding:1.5rem;">Sem lançamentos neste período.</p>';
-    containerInv.innerHTML = emptyMsg; containerGasto.innerHTML = emptyMsg;
-  } else {
-    const maxInv = Math.max(...pontosHistoricos.map(p => p.investimentos), 1);
-    const maxGasto = Math.max(...pontosHistoricos.map(p => p.gastos), 1);
-
-    pontosHistoricos.forEach(p => {
-      const hPctInv = (p.investimentos / maxInv) * 100;
-      const colInv = document.createElement('div'); colInv.className = 'chart-column';
-      colInv.innerHTML = `<div class="chart-column-val">${formatarValorAbreviado(p.investimentos)}</div>
-        <div class="chart-bar-fill" style="height:${hPctInv}%;"></div>
-        <div class="chart-column-label">${p.label}</div>`;
-      containerInv.appendChild(colInv);
-
-      const hPctGasto = (p.gastos / maxGasto) * 100;
-      const colGasto = document.createElement('div'); colGasto.className = 'chart-column';
-      colGasto.innerHTML = `<div class="chart-column-val">${formatarValorAbreviado(p.gastos)}</div>
-        <div class="chart-bar-fill gasto-bar" style="height:${hPctGasto}%;"></div>
-        <div class="chart-column-label">${p.label}</div>`;
-      containerGasto.appendChild(colGasto);
-    });
-  }
-
-  const prEl = document.getElementById('list-projetos'); prEl.innerHTML = '';
-  const metasDefinidas = [
-    { nome: "Caixa 1 — Proteção (Alvo: R$ 50k)", catChave: "Reserva de Emergência", meta: 50000, cor: "#0f6e56", base:0},
-    { nome: "Caixa 3 — Construção (Alvo: R$ 60k)", catChave: "Patrimônio", meta: 60000, cor: "#4a3aa7", base: 0 },
-    { nome: "Caixa 4 — Projetos (Alvo: R$ 40k)", catChave: "Projetos", meta: 40000, cor: "#eda100", base: 0 }
-  ];
-
-  metasDefinidas.forEach(p => {
-    let totalAcumuladoGeral = p.base;
-    Object.keys(DB_STATE.dadosAnos).forEach(aKey => {
-      Object.keys(DB_STATE.dadosAnos[aKey] || {}).forEach(mKey => {
-        const mDesp = DB_STATE.dadosAnos[aKey][mKey].despesas ? Object.values(DB_STATE.dadosAnos[aKey][mKey].despesas) : [];
-        totalAcumuladoGeral += mDesp.filter(x => x.cat === p.catChave).reduce((s,x)=>s+(parseFloat(x.val)||0), 0);
-      });
-    });
-
-    const pctProgresso = Math.min(100, (totalAcumuladoGeral / p.meta * 100)) || 0;
-    const div = document.createElement('div'); div.className = 'proj-card';
-    div.innerHTML = `<div class="pc-head"><span class="pc-name">${p.nome}</span><span class="pc-pct" style="color:${p.cor}">${pctProgresso.toFixed(1)}%</span></div>
-      <div class="proj-bar-bg"><div class="proj-bar-fill" style="width:${pctProgresso}%;background:${p.cor}"></div></div>
-      <div class="proj-vals"><span>${fmt(totalAcumuladoGeral)} acumulado</span><span>Objetivo: ${fmt(p.meta)}</span></div>`;
-    prEl.appendChild(div);
-  });
+  const desenhar = (id, campo, classe) => {
+    const el = document.getElementById(id);
+    if (!pontos.length) { el.innerHTML = '<p style="font-size:12px;color:#64748b;margin:auto;padding:1.5rem;">Sem lançamentos neste período.</p>'; return; }
+    const max = Math.max(...pontos.map(p => p[campo]), 1);
+    el.innerHTML = pontos.map(p => `<div class="chart-column"><div class="chart-column-val">${formatarValorAbreviado(p[campo])}</div>
+      <div class="chart-bar-fill ${classe}" style="height:${p[campo] / max * 100}%;"></div>
+      <div class="chart-column-label">${p.label}</div></div>`).join('');
+  };
+  desenhar('chart-container-investimentos', 'investimentos', '');
+  desenhar('chart-container-gastos', 'gastos', 'gasto-bar');
 }
 
 // EVENTOS FIXOS E DELEGADOS
 document.getElementById('btn-do-login').addEventListener('click', handleLogin);
-document.getElementById('btn-do-register').addEventListener('click', handleRegister);
-document.getElementById('btn-go-to-register').addEventListener('click', () => showScreen('screen-register'));
-document.getElementById('btn-go-to-login').addEventListener('click', () => showScreen('screen-login'));
 document.getElementById('btn-trigger-logout').addEventListener('click', handleLogout);
 document.getElementById('ano-select').addEventListener('change', trocarPeriodo);
 document.getElementById('mes-select').addEventListener('change', trocarPeriodo);
@@ -1672,14 +2105,31 @@ document.getElementById('tab-captacao').addEventListener('click', (e) => {
   }
 });
 
-document.getElementById('tab-orcamento').addEventListener('input', (e) => {
-  if (e.target.classList.contains('slider-orcamento-dinamico')) {
-    financeRef(`dadosAnos/${DB_STATE.anoSel}/${DB_STATE.mesSel}/porcentagens/${e.target.dataset.cat}`).set(parseInt(e.target.value));
-  }
+const abaOrcamento = document.getElementById('tab-orcamento');
+abaOrcamento.addEventListener('input', e => {
+  if (rascunho) campoDoEditor(e.target);
+  else if (e.target.classList.contains('slider-orc')) mudarPercentual(e.target, false);
+});
+abaOrcamento.addEventListener('change', e => {
+  if (rascunho) {
+    if (e.target.tagName === 'SELECT') campoDoEditor(e.target);
+  } else if (e.target.matches('.slider-orc, .pct-num')) mudarPercentual(e.target, true);
+});
+abaOrcamento.addEventListener('click', e => {
+  const botao = e.target.closest('[data-acao]');
+  if (botao) acaoDoOrcamento(botao);
 });
 
+document.getElementById('desp-data').addEventListener('change', e => lembrarData(e.target.value));
 document.getElementById('btn-add-desp-submit').addEventListener('click', addDespesa);
 document.getElementById('tab-registro').addEventListener('click', (e) => {
+  const cabecalho = e.target.closest('.grupo-head');
+  if (cabecalho) {
+    const id = cabecalho.dataset.grupo;
+    if (!gruposFechados.delete(id)) gruposFechados.add(id);
+    renderRegistro();
+    return;
+  }
   const btn = e.target.closest('.btn-del-despesa-dinamico');
   if(btn) {
     if(confirm("Deseja apagar este lançamento?")) {
@@ -1701,6 +2151,7 @@ document.querySelector('.relatorio-filter-bar').addEventListener('click', (e) =>
     btn.classList.add('active');
     btn.setAttribute('aria-selected', 'true');
     DB_STATE.filtroRelatorio = btn.dataset.filtro;
+    formBalanco = null;
     renderRelatorio();
   }
 });
@@ -1716,6 +2167,13 @@ document.getElementById('patr-base').addEventListener('click', () => {
     }
   }
 });
+
+document.getElementById('tab-relatorio').addEventListener('click', e => {
+  const botao = e.target.closest('[data-acao^="bal-"]');
+  if (botao) acaoDoBalanco(botao);
+});
+
+configurarFlutuante();
 
 document.getElementById('bottom-navigation-bar').addEventListener('click', (e) => {
   const item = e.target.closest('.nav-item');
@@ -1769,7 +2227,7 @@ function formatarCampoMoeda(input) {
 }
 
 function setupPasswordToggles() {
-  ['inp-senha', 'reg-senha', 'reg-confirmar-senha'].forEach(id => {
+  ['inp-senha'].forEach(id => {
     const input = document.getElementById(id);
     if (!input || input.parentElement.classList.contains('password-wrap')) return;
     const wrap = document.createElement('div');
@@ -1795,18 +2253,6 @@ function setupPasswordToggles() {
   });
 }
 
-function formatarCpfNoCampo() {
-  const cpf = document.getElementById('reg-cpf');
-  if (!cpf) return;
-  cpf.addEventListener('input', () => {
-    const digits = cpf.value.replace(/\D/g, '').slice(0, 11);
-    cpf.value = digits
-      .replace(/^(\d{3})(\d)/, '$1.$2')
-      .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
-      .replace(/\.(\d{3})(\d)/, '.$1-$2');
-  });
-}
-
 function configurarAtalhosFormulario() {
   const submitOnEnter = (ids, handler) => {
     ids.forEach(id => {
@@ -1822,7 +2268,6 @@ function configurarAtalhosFormulario() {
   };
 
   submitOnEnter(['inp-email', 'inp-senha'], handleLogin);
-  submitOnEnter(['reg-cpf', 'reg-nome', 'reg-email', 'reg-senha', 'reg-confirmar-senha'], handleRegister);
   submitOnEnter(['nova-rec-nome', 'nova-rec-val'], addReceita);
   submitOnEnter(['desp-desc', 'desp-val'], addDespesa);
 
@@ -1876,7 +2321,6 @@ function ajustarViewportComTeclado() {
 }
 
 setupPasswordToggles();
-formatarCpfNoCampo();
 configurarAtalhosFormulario();
 configurarAcessibilidadeNavegacao();
 garantirAnosNoSeletor();
